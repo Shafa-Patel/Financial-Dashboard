@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title">Finance Dashboard</div>
+            <div class="brand-subtitle">Budgeting, spending patterns, and insights</div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control">
+            <label for="roleSelect" class="control-label">Role</label>
+            <select id="roleSelect" class="control-select" aria-label="Select role">
+              <option value="viewer">Viewer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">
+            <span class="theme-toggle-text">Dark mode</span>
+            <span id="themeToggleIcon" class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="overview" aria-labelledby="overviewTitle">
+          <div class="section-head">
+            <h2 id="overviewTitle">Overview</h2>
+            <div class="section-meta" id="overviewMeta"></div>
+          </div>
+
+          <div class="cards" id="summaryCards" aria-live="polite"></div>
+        </section>
+
+        <section class="charts-grid" aria-label="Charts">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Balance Trend</div>
+                <div class="card-subtitle" id="trendSubtitle">Last 6 months</div>
+              </div>
+              <div class="chip" id="trendChip">Running total</div>
+            </div>
+            <div class="chart-wrap" id="trendWrap">
+              <canvas id="balanceTrendChart" role="img" aria-label="Line chart of balance trend"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Spending Breakdown</div>
+                <div class="card-subtitle" id="spendSubtitle">Expenses by category</div>
+              </div>
+              <div class="chip" id="spendChip">Top categories</div>
+            </div>
+            <div class="chart-wrap" id="spendingWrap">
+              <canvas id="spendingBreakdownChart" role="img" aria-label="Bar chart of spending breakdown"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="two-col">
+          <section class="card transactions-card" aria-labelledby="txTitle">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="txTitle">Transactions</div>
+                <div class="card-subtitle">Search, filter, sort, and manage entries</div>
+              </div>
+
+              <div class="tx-actions" id="txActions">
+                <button id="exportBtn" class="btn btn-primary" type="button" title="Export filtered transactions">
+                  Export CSV
+                </button>
+                <button id="addTxBtn" class="btn btn-primary" type="button" aria-label="Add transaction" hidden>
+                  + Add Transaction
+                </button>
+              </div>
+            </div>
+
+            <div class="filters" role="search" aria-label="Transaction filters">
+              <div class="filter-group">
+                <label class="filter-label" for="searchInput">Search</label>
+                <input id="searchInput" class="input" type="search" placeholder="e.g. groceries, rent, salary" />
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="monthSelect">Month</label>
+                <select id="monthSelect" class="select">
+                  <option value="all">All</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="typeSelect">Type</label>
+                <select id="typeSelect" class="select">
+                  <option value="all">All</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label" for="sortSelect">Sort</label>
+                <select id="sortSelect" class="select">
+                  <option value="date_desc">Date (newest)</option>
+                  <option value="date_asc">Date (oldest)</option>
+                  <option value="amount_desc">Amount (high to low)</option>
+                  <option value="amount_asc">Amount (low to high)</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <button id="clearFiltersBtn" class="btn btn-ghost" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="table-scroll" aria-label="Transactions table">
+              <div class="table-head" aria-hidden="true">
+                <div>Date</div>
+                <div>Details</div>
+                <div class="right">Amount</div>
+                <div>Type</div>
+                <div class="right">Actions</div>
+              </div>
+
+              <div class="tx-list" id="txList" aria-live="polite"></div>
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-illustration" aria-hidden="true">📄</div>
+              <div class="empty-title">No transactions match your filters.</div>
+              <div class="empty-subtitle">Try clearing filters or choosing another month/type.</div>
+              <button id="emptyClearBtn" class="btn btn-primary" type="button">Clear filters</button>
+            </div>
+          </section>
+
+          <section class="card insights-card" aria-labelledby="insightsTitle">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="insightsTitle">Insights</div>
+                <div class="card-subtitle">Quick takeaways based on your data</div>
+              </div>
+              <div class="insights-head-actions">
+                <div class="chip" id="insightsChip">Auto-updates</div>
+                <button id="insightsToggle" class="btn btn-ghost insights-toggle" type="button" aria-expanded="true">
+                  Collapse
+                </button>
+              </div>
+            </div>
+
+            <div class="insights-body" id="insightsBody">
+              <div class="insights-grid" id="insightsGrid" aria-live="polite"></div>
+
+              <div class="insights-note">
+                These insights update dynamically from your current transactions and filters.
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot" aria-live="polite"></div>
+    <div id="loadError" class="card" hidden style="margin: 16px; border-color: rgba(251,113,133,0.45);">
+      <div class="card-title">App failed to load</div>
+      <div class="card-subtitle" style="margin-top: 8px;">
+        Open this page via a local server instead of directly from file explorer.
+      </div>
+      <div class="card-subtitle" style="margin-top: 8px;">
+        Try:
+        <code>py -m http.server 5500</code>
+        then open
+        <code>http://localhost:5500/index.html</code>.
+      </div>
+    </div>
+    <script>
+      window.__financeAppReady = false;
+      window.setTimeout(() => {
+        if (window.__financeAppReady) return;
+        const box = document.getElementById("loadError");
+        if (box) box.hidden = false;
+      }, 900);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
