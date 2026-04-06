@@ -6,13 +6,6 @@ A clean finance dashboard built with **pure HTML, CSS, and vanilla JavaScript**.
 
 > A live demo link will be added here once available.
 
-## Screenshots
-
-_Placeholder screenshots — replace these with actual app captures._
-
-- `![Dashboard overview](./screenshots/dashboard-overview.png)`
-- `![Transactions and filters](./screenshots/transactions.png)`
-- `![Insights and charts](./screenshots/insights.png)`
 
 ---
 
