@@ -105,19 +105,5 @@ A clean finance dashboard built with **pure HTML, CSS, and vanilla JavaScript**.
 
 ---
 
-## Challenges & Learnings
 
-- Balancing responsive layout with chart resizing and accessible tables required careful CSS planning.
-- Managing filters, sorting, and chart updates in a single-page vanilla JS app highlighted the importance of centralized state and re-render logic.
-- Implementing a clean modal form with both add and edit modes improved the user experience without adding framework overhead.
-
----
-
-## Future Improvements
-
-- Add category creation and custom budget targets.
-- Improve chart filtering so users can select custom time ranges.
-- Add transaction tags and export/import JSON support.
-- Introduce unit tests for core state and filtering logic.
-- Add keyboard navigation and deeper accessibility improvements.
 
