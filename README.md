@@ -7,7 +7,7 @@ Live Demo
 > https://gilded-griffin-2255d6.netlify.app/
 
 
----
+
 
 Features Implemented 
 
@@ -30,9 +30,9 @@ Features Implemented
 How the Project Meets the Assignment Requirements
 
   1. Dashboard Overview
-  - Summary cards show **Total Balance**, **Income**, and **Expenses** using real transaction data and the starting balance.
-  - `Balance Trend` chart is rendered as a **Chart.js line chart** and updates from the active transaction view.
-  - `Spending Breakdown` chart is rendered as a **Chart.js bar chart** and displays expenses by category.
+  - Summary cards show Total Balance, Income, and Expenses using real transaction data and the starting balance.
+  - `Balance Trend` chart is rendered as a Chart.js line chart and updates from the active transaction view.
+  - `Spending Breakdown` chart is rendered as a Chart.js bar chart and displays expenses by category.
 
   2. Transactions with Filtering, Sorting, and Search
   - Search input filters transactions by description and category.
@@ -64,7 +64,7 @@ How the Project Meets the Assignment Requirements
   - `localStorage` persistence preserves transactions, role, and theme across page reloads.
 
   6. Clean, Responsive UI with Good UX
-  - The app uses a **dark theme** by default and supports a **light theme toggle**.
+  - The app uses a dark theme by default and supports a light theme toggle.
   - Responsive layout adapts to smaller screens, including collapsible insights on narrow viewports.
   - User-friendly form validation and accessible modal controls are included.
   - Clear empty state messaging appears when no transactions match filters.
