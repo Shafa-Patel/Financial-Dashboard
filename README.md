@@ -4,7 +4,7 @@ A clean finance dashboard built with **pure HTML, CSS, and vanilla JavaScript**.
 
 ## Live Demo
 
-> A live demo link will be added here once available.
+> https://gilded-griffin-2255d6.netlify.app/
 
 
 ---
